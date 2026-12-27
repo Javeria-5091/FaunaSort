@@ -1,0 +1,160 @@
+{
+  "name": "Animal Image Sorter (No Drive)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sort-image",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "528f658a-3b19-4c18-ba3e-1fd12e5b4070",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        32
+      ],
+      "webhookId": "9a51edd3-e6c7-4d97-8214-2eb107eff45f"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://tutorial-enhance-dts-share.trycloudflare.com/predict",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "4016680d-69c1-4add-867b-1736f0078967",
+      "name": "Predict (Webhook)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -16,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "d6c2d0ea-fd2f-432e-a363-c4a808c4c895",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sort-url",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "f8d6f35b-d304-434d-afe8-9e0443c1eb8c",
+      "name": "Webhook URL",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        256
+      ],
+      "webhookId": "dc5a7226-c90d-4ebc-848a-c8809bdca843"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://tutorial-enhance-dts-share.trycloudflare.com/predict-url",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.body.url }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "b3db26ac-0e2a-49ae-94c2-d8376d6a530d",
+      "name": "Predict URL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        144,
+        256
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Predict (Webhook)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Predict (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook URL": {
+      "main": [
+        [
+          {
+            "node": "Predict URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "a37ed7bd-6f12-4dfc-bc20-52064d3cd08c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2919391bb4d3dd43e4418b4914ab2079a8c22dad6135cce933d8d1ce9e7fa20c"
+  },
+  "nodeGroups": [],
+  "id": "rMrbBAmtfbuiufyu",
+  "tags": []
+}

@@ -1,0 +1,6 @@
+{
+  "name": "FaunaSort",
+  "description": "Upload. Classify. Sorted. Classify animal images and chat with FaunaSort via your n8n workflows.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

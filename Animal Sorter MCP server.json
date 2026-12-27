@@ -1,0 +1,73 @@
+{
+  "name": "Animal Sorter MCP server",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "animal-sorter"
+      },
+      "id": "a4998473-6c77-422f-92db-8df344a4b111",
+      "name": "MCP Server Trigger",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "1b7624a0-e438-4071-8f94-ff796e073de8"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Classify an image as Pets, Birds, Ocean_Animals or Other and save it in that folder. Input: a direct public URL of the image.",
+        "method": "POST",
+        "url": "https://PASTE_TUNNEL_URL.trycloudflare.com/predict-url",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $fromAI('url', 'Direct public URL of the image', 'string') }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "19f47997-b32e-4424-92ea-6f4cc6f1cd54",
+      "name": "classify_animal_image",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        -80,
+        160
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "classify_animal_image": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "2fde90a6-f177-4b62-8c1b-0bba875ac473",
+  "meta": {
+    "instanceId": "2919391bb4d3dd43e4418b4914ab2079a8c22dad6135cce933d8d1ce9e7fa20c"
+  },
+  "nodeGroups": [],
+  "id": "sfleDGJOE1huGVWT",
+  "tags": []
+}
