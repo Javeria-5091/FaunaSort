@@ -1,20 +1,75 @@
 <div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+
+# 🐾 FaunaSort
+
+**Upload. Classify. Sorted.**
+
+An animal image sorter powered by a fine-tuned MobileNetV3, n8n, MCP and React.
+
 </div>
 
-# Run and deploy your AI Studio app
+## 📸 Screenshots
 
-This contains everything you need to run your app locally.
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
 
-View your app in AI Studio: https://ai.studio/apps/86e9ed49-4c3f-442b-bab6-4a3338fd7721
+### Recent Results
+![Recent results](screenshots/recent-results.png)
 
-## Run Locally
+### Classify
+![Classify](screenshots/classify.png)
 
-**Prerequisites:**  Node.js
+### Take a Photo
+![Take a photo](screenshots/camera.png)
 
+## ✨ Features
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- Classify by single upload, batch (up to 10), image link or camera
+- Four categories: **Pets**, **Birds**, **Ocean Animals**, **Other**
+- Dashboard, gallery and searchable history with CSV export
+- Chat assistant that classifies image links through an MCP tool
+- Light and dark mode
+
+## 🧠 Model
+
+MobileNetV3-Small, fine-tuned on images from Caltech101 and Oxford-IIIT Pet.
+Best validation accuracy: **90.6%**. Predictions below 70% confidence go to **Other**.
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    A[React app] -->|upload / link| B[n8n webhooks]
+    A -->|chat| C[n8n AI Agent + Gemini]
+    C --> D[MCP server]
+    B --> E[FastAPI on Colab]
+    D --> E
+    E --> F[MobileNetV3]
+```
+
+## 🛠️ Tech Stack
+
+PyTorch · FastAPI · Cloudflare Tunnel · n8n · MCP · Gemini · React · TypeScript · Tailwind CSS · Vite
+
+## 🚀 Setup
+
+### 1. Model and API (Google Colab)
+Open the `.ipynb` notebook, select a **T4 GPU** and run the cells for training, the API and the tunnel. Copy the tunnel URL.
+
+### 2. n8n
+Import the three JSON workflows. Add your Gemini credential to the client workflow, replace the tunnel URL in the image and MCP server workflows, then publish all three.
+
+### 3. Frontend
+```bash
+git clone https://github.com/Javeria-5091/FaunaSort.git
+cd FaunaSort
+npm install
+npm run dev
+```
+Open `http://localhost:3000`. Set your own webhook URLs on the **Settings** page or in `src/constants.ts`.
+
+## ⚠️ Limitations
+
+- The free tunnel URL changes whenever it restarts.
+- Images sorted on Colab are deleted when the session ends.
+- History is stored only in your browser.
